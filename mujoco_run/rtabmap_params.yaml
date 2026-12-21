@@ -1,0 +1,13 @@
+/**:
+  ros__parameters:
+    subscribe_depth: true
+    approx_sync: true
+    frame_id: base_link
+    depth_cameras: "/camera/aligned_depth"
+    rgb_cameras: "/camera/color"
+    qos: 2
+    wait_for_transform: 0.2
+    database_path: "slam-lab/mujoco_run/rtabmap.db"
+    Rtabmap/DetectionRate: "2.0"
+    Grid/FromDepth: "true"
+    Reg/Force3DoF: "true"

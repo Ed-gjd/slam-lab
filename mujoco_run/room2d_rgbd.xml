@@ -1,0 +1,30 @@
+<mujoco model="rgbd_room">
+  <!-- 第 8 站：房间同 room2d，机器人挂前视 RGB-D 相机（看 +x 方向） -->
+  <option timestep="0.005"/>
+  <compiler autolimits="true"/>
+  <default><joint damping="0.5"/></default>
+  <worldbody>
+    <light directional="true" pos="0 0 8" dir="0 0 -1" diffuse="0.8 0.8 0.8"/>
+    <geom name="floor" type="plane" size="20 20 0.1" rgba="0.85 0.85 0.85 1"/>
+    <geom name="wall_n" type="box" pos="0 10 0.5" size="10.15 0.15 0.5" rgba="0.8 0.6 0.5 1"/>
+    <geom name="wall_s" type="box" pos="0 -10 0.5" size="10.15 0.15 0.5" rgba="0.5 0.6 0.8 1"/>
+    <geom name="wall_e" type="box" pos="10 0 0.5" size="0.15 10.15 0.5" rgba="0.6 0.8 0.5 1"/>
+    <geom name="wall_w" type="box" pos="-10 0 0.5" size="0.15 10.15 0.5" rgba="0.8 0.8 0.4 1"/>
+    <geom name="obs1" type="box" pos="2.5 1.5 0.5" size="1.2 0.6 0.5" rgba="0.9 0.3 0.3 1"/>
+    <geom name="obs2" type="box" pos="-2.5 -1.5 0.5" size="0.6 1.2 0.5" rgba="0.3 0.9 0.3 1"/>
+    <geom name="obs3" type="box" pos="0 3.5 0.5" size="1.5 0.5 0.5" rgba="0.3 0.3 0.9 1"/>
+    <geom name="obs4" type="box" pos="-3 2 0.5" size="0.8 0.8 0.5" rgba="0.9 0.9 0.2 1"/>
+    <body name="base" pos="6 0 0.15">
+      <joint name="jx" type="slide" axis="1 0 0"/>
+      <joint name="jy" type="slide" axis="0 1 0"/>
+      <joint name="jz" type="hinge" axis="0 0 1"/>
+      <geom name="chassis" type="box" size="0.15 0.15 0.08" density="500" rgba="0.2 0.4 0.9 1"/>
+      <camera name="cam" pos="0.2 0 0.1" fovy="60" xyaxes="0 1 0 0 0 1"/>
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="ax" joint="jx" kv="3"/>
+    <velocity name="ay" joint="jy" kv="3"/>
+    <velocity name="az" joint="jz" kv="2"/>
+  </actuator>
+</mujoco>

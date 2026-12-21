@@ -1,0 +1,30 @@
+<mujoco model="imu_room">
+  <!-- 平面滑块机器人（jx/jy/jz 三关节 + 速度执行器），IMU 挂 site 上
+       引擎原生噪声：accelerometer σ=0.05, gyro σ=0.01 -->
+  <option timestep="0.005"/>
+  <compiler autolimits="true"/>
+  <default><joint damping="0.5"/></default>
+  <worldbody>
+    <geom name="floor" type="plane" size="20 20 0.1"/>
+    <geom name="wall_n" type="box" pos="0 10 0.5" size="10.15 0.15 0.5"/>
+    <geom name="wall_s" type="box" pos="0 -10 0.5" size="10.15 0.15 0.5"/>
+    <geom name="wall_e" type="box" pos="10 0 0.5" size="0.15 10.15 0.5"/>
+    <geom name="wall_w" type="box" pos="-10 0 0.5" size="0.15 10.15 0.5"/>
+    <body name="base" pos="6 0 0.15">
+      <joint name="jx" type="slide" axis="1 0 0"/>
+      <joint name="jy" type="slide" axis="0 1 0"/>
+      <joint name="jz" type="hinge" axis="0 0 1"/>
+      <geom name="chassis" type="box" size="0.15 0.15 0.08" density="500"/>
+      <site name="imu" pos="0 0 0.05" size="0.01"/>
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="ax" joint="jx" kv="3"/>
+    <velocity name="ay" joint="jy" kv="3"/>
+    <velocity name="az" joint="jz" kv="2"/>
+  </actuator>
+  <sensor>
+    <accelerometer name="imu_acc" site="imu" noise="0.05"/>
+    <gyro name="imu_gyr" site="imu" noise="0.01"/>
+  </sensor>
+</mujoco>
